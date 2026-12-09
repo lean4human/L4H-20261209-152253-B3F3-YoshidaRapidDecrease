@@ -24,6 +24,30 @@
           "value": "定义 29 给出了幂级数属于非负系数 Laguerre–Pólya 类的充分系数条件。此题询问非线性映射 $S_r$ 是否保持这一条件，其中的阈值取决于一次项系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Positivity starts at index zero and the neighbor inequality starts at index one. The signed extension handles k < r and preserves the constant coefficient at k = r. The displayed coefficient formula yields zero at shift zero.",
+        "correspondence": {
+          "conclusion": "Every coefficient sequence obtained by S_r must satisfy the same predicate, using its own first coefficient and threshold parameter. The target also asserts existence of an admissible input.",
+          "correspondence": "The frozen README anchors each clause to the corresponding literal Lean fragment. The coefficient definitions and both target conjuncts agree with the pinned upstream definitions after declaration renaming.",
+          "definitions": "Definition 29 on p. 10 supplies positivity, the real threshold and the neighboring inequality. Definition 8 on p. 3, equation (3) on p. 4 and the infinite-series examples in §3 supply the coefficient convention.",
+          "hypotheses": "The input is a positive real coefficient sequence satisfying the threshold inequalities for one real α at all positive indices. The frozen statement specifies a positive integer shift.",
+          "reviewer": "site-review-xZHFb1LDoX-ySdC8SXmximWEcRxdRW0yZDkUm3h086U",
+          "scope": "This audit covers the positive-shift coefficient closure question. The source also discusses polynomial and Laguerre–Pólya preservation and a separate tilde operator. These questions have separate source coordinates.",
+          "source_statement": "Yoshida’s arXiv:1005.4218v1, §6, Open Problem 5 on p. 11 asks whether the coefficients of S_r[f] form a rapidly decreasing sequence whenever the coefficients of f do."
+        },
+        "dependencies": "The target directly imports Mathlib.Analysis.Real.Sqrt. The solution cites D5.S0.Certificates.YoshidaRapidDecreaseRefutation.result at the recorded full TrureTuring SHA. The theorem’s own statement is the negation of its coefficient claim.",
+        "domains": "Sequences are functions from the natural numbers to the real numbers, α is real and r is a natural number constrained by 1 ≤ r. Coefficient addresses use the integers for signed offsets.",
+        "evidence": {
+          "audit_sha256": "18992b2477c2dc880f0488b856f993c1d9368d3468289d8236bb7e7cfa4dee18",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ddb467a52be2096a7dc7963aa6e81c20b25c3fd79eb016a1afba78196b3f2b4"
+        },
+        "nonvacuity": "The manuscript discloses the existence conjunct. Example 30 on p. 11 independently exhibits an admissible sequence, with first coefficient 1/2 and α = 2.",
+        "preparer": "site-publication-25c52d61454ce36e3af9802a0e0591bc08bd4349",
+        "reviewer": "site-review-xZHFb1LDoX-ySdC8SXmximWEcRxdRW0yZDkUm3h086U",
+        "source_sha256": "91ebdedc4260143634422c1d5878c68eef52e63f7d4351cbf4b0791359bc9d54",
+        "target_digest": "0541156a871477394131bf7ccfa797eab20ab5490de356be5947bcf81fc20fb2"
+      },
       "source": {
         "authors": [
           "Rintaro Yoshida"
@@ -34,7 +58,7 @@
         "revision": "25c52d61454ce36e3af9802a0e0591bc08bd4349",
         "sha256": "91ebdedc4260143634422c1d5878c68eef52e63f7d4351cbf4b0791359bc9d54"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0541156a871477394131bf7ccfa797eab20ab5490de356be5947bcf81fc20fb2"
     }
   }
