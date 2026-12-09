@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-152253-B3F3-YoshidaRapidDecrease",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $f(x)=\\sum_{k=0}^{\\infty}a_kx^k$ have a rapidly decreasing sequence of real coefficients. For a positive integer $r$, write\n\n$$\nS_r[f(x)]=\\sum_{k=0}^{\\infty} b_k x^k,\n\\qquad b_k=a_k^2-a_{k-r}a_{k+r}.\n$$\n\nIs $(b_k)_{k\\ge 0}$ rapidly decreasing for every such input and every $r\\ge 1$?",
+          "title": "Yoshida’s Open Problem 5 on closure of rapidly decreasing sequences under the Sᵣ operator",
+          "value": "Definition 29 gives a sufficient coefficient criterion for a power series to belong to the Laguerre–Pólya class with nonnegative coefficients. The question asks whether the nonlinear map $S_r$ preserves that coefficient criterion, whose threshold depends on the coefficient of $x$."
+        },
+        "zh": {
+          "statement": "设 $f(x)=\\sum_{k=0}^{\\infty}a_kx^k$ 的实系数序列是快速下降的。对正整数 $r$，记\n\n$$\nS_r[f(x)]=\\sum_{k=0}^{\\infty} b_k x^k,\n\\qquad b_k=a_k^2-a_{k-r}a_{k+r}.\n$$\n\n对每个这样的输入和每个 $r\\ge 1$，序列 $(b_k)_{k\\ge 0}$ 都是快速下降的吗？",
+          "title": "吉田关于快速下降序列在 Sᵣ 下封闭性的开放问题 5",
+          "value": "定义 29 给出了幂级数属于非负系数 Laguerre–Pólya 类的充分系数条件。此题询问非线性映射 $S_r$ 是否保持这一条件，其中的阈值取决于一次项系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rintaro Yoshida"
+        ],
+        "locator": "arXiv:1005.4218v1, §6, Open Problem 5, printed and PDF p. 11. Definition 29 is on p. 10. See Definition 8 on p. 3 and equation (3) on p. 4 for the operator convention.",
+        "path": "README.md",
+        "prior_credit": "Rintaro Yoshida posed the question in §6. TrureTuring’s D5.S0.Certificates.YoshidaRapidDecreaseRefutation.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 refutes the full closure assertion with a positive input sequence and shift r = 1.",
+        "revision": "25c52d61454ce36e3af9802a0e0591bc08bd4349",
+        "sha256": "91ebdedc4260143634422c1d5878c68eef52e63f7d4351cbf4b0791359bc9d54"
+      },
+      "state": "preparing",
+      "target_digest": "0541156a871477394131bf7ccfa797eab20ab5490de356be5947bcf81fc20fb2"
+    }
+  }
 }
