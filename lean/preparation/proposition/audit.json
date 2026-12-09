@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positivity test includes k = 0. The adjacent-coefficient inequality begins at k = 1.",
+      "clause": "positive-coefficients",
+      "conclusion": "The output is tested by the same predicate, which requires strict positivity of each transformed coefficient.",
+      "definitions": "Definition 29 on p. 10 begins with a sequence of positive real numbers. Lean uses a function from naturals to reals and strict positivity.",
+      "dependencies": "The positivity conjunct uses the strict order on real numbers. Its companion conjunct carries the square-root threshold.",
+      "hypotheses": "The closure implication assumes the entire RapidlyDecreasing predicate of the input, including positivity at each natural index.",
+      "nonvacuity": "The sequence in Example 30 has strictly positive coefficients at all indices and supplies the input existence witness.",
+      "quantifiers": "The universal natural index covers every coefficient, including the constant term at index zero.",
+      "scope_and_credit": "Yoshida specifies positivity in Definition 29. The later TrureTuring certificate uses the same convention in its own predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required inequality is at k = 1 and uses coefficients at indices zero and two. Equality is permitted in the threshold and inequality.",
+      "clause": "uniform-threshold",
+      "conclusion": "For every positive index the squared coefficient is at least α² times the product of its two neighbors. The output has its own α and its own first coefficient.",
+      "definitions": "The maximum in Definition 29 has arguments 2 and (sqrt(2)/2) × (1 + sqrt(1 + c₁)). Lean requires that this maximum be at most α.",
+      "dependencies": "The real square roots are supplied by Mathlib.Analysis.Real.Sqrt. At k ≥ 1 the two signed neighbor indices are nonnegative and select the ordinary coefficients.",
+      "hypotheses": "The positivity conjunct gives c₁ > 0. The chosen real α is at least the displayed maximum and the recurrence uses α squared.",
+      "nonvacuity": "Example 30 gives adjacent inequalities with factor four and first coefficient 1/2. For that coefficient the maximum is 2, so α = 2 is admissible.",
+      "quantifiers": "A single real α is chosen before the universally quantified positive index k and must serve at every such index.",
+      "scope_and_credit": "The threshold and adjacent inequality come from Yoshida’s Definition 29. The archive fixes the same placement of the single existential quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k < r the left shifted factor is zero. At k = r its signed index is zero and it equals the constant coefficient.",
+      "clause": "zero-extension",
+      "conclusion": "Every negative index returns zero and every nonnegative index returns the coefficient at its natural-number image.",
+      "definitions": "The frozen text carries the negative-index convention from Definition 8 to infinite sequences, as Yoshida does for the infinite series in §3.",
+      "dependencies": "The sign test precedes Int.toNat, so a negative integer selects zero independently of the conversion to a natural number.",
+      "hypotheses": "Each input provides a real coefficient for every natural index. The conditional first tests whether the signed index is negative.",
+      "nonvacuity": "Every natural-indexed coefficient sequence has the displayed extension, including the sequence supplied by Example 30.",
+      "quantifiers": "The conditional applies to every signed index at which a coefficient is requested, on either side of the shift.",
+      "scope_and_credit": "Definition 8 and the infinite-series examples of §3 locate Yoshida’s coefficient convention. The frozen target applies it in both coefficient expressions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subtraction of indices takes place in the integers. With r ≥ 1, the coefficient at k = 0 is a₀² by the zero extension.",
+      "clause": "coefficient-operator",
+      "conclusion": "The result of sCoeff a r at every k is precisely the coefficient bₖ displayed in the frozen manuscript.",
+      "definitions": "Open Problem 5 gives bₖ as aₖ squared minus the product of the coefficients at k − r and k + r. Equation (3) identifies S_r.",
+      "dependencies": "The operator uses only real arithmetic on extended coefficients and signed index arithmetic. Its source is the displayed infinite-series coefficient formula.",
+      "hypotheses": "The coefficient expression is defined for each real sequence and shift. Positivity and rapid decrease are hypotheses of the closure clause.",
+      "nonvacuity": "The expression yields a real coefficient at every k for each admissible input and positive shift, including Example 30 and r = 1.",
+      "quantifiers": "For each natural coefficient index k the operator uses the same shift r and the coefficients of the same input sequence.",
+      "scope_and_credit": "Yoshida’s S_r in equation (3) and Open Problem 5 gives the frozen expression. The separately named tilde operator uses different coefficient products.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula at r = 0 yields the zero sequence. The frozen scope uses positive shifts, and the fixed refutation takes the included endpoint r = 1.",
+      "clause": "universal-closure",
+      "conclusion": "The target states the affirmative implication from input rapid decrease to output rapid decrease. The cited declaration establishes the negation of the complete target.",
+      "definitions": "The sequence represents the coefficients of f as in Open Problem 5. The conclusion applies Definition 29 to the transformed sequence and its own first coefficient.",
+      "dependencies": "Yoshida records that rapid decrease supplies the analytic class membership of the input series. The tested property is coefficientwise, so the target needs no separate convergence hypothesis.",
+      "hypotheses": "The antecedents are exactly rapid decrease of the input and the positive-shift convention stated in the frozen manuscript.",
+      "nonvacuity": "The first conjunct supplies an actual admissible input. The upstream declaration uses a positive rapidly decreasing witness and the shift r = 1 to refute the universal closure conjunct.",
+      "quantifiers": "The proposition ranges over every real coefficient sequence with the input predicate and then every natural shift satisfying 1 ≤ r.",
+      "scope_and_credit": "Yoshida poses Open Problem 5 in §6. TrureTuring issue #23414 records the positive-shift formulation and the pinned result supplies the subsequent negative answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The example has a₀ = 1, a₁ = 1/2 and factor-four neighboring inequalities at all positive indices, which fit the frozen predicate.",
+      "clause": "input-nonemptiness",
+      "conclusion": "The target conjunction requires existence of an admissible sequence as well as the universal closure property for every admissible sequence.",
+      "definitions": "Nonemptiness refers to the same RapidlyDecreasing predicate of Definition 29 that appears in the closure implication.",
+      "dependencies": "The existence statement uses the frozen coefficient predicate. Example 30 establishes an instance, and the pinned upstream claim has the same existence conjunct.",
+      "hypotheses": "The frozen proposition makes the input existence obligation explicit. Example 30 independently supplies a sequence meeting that obligation.",
+      "nonvacuity": "At a₁ = 1/2 the threshold term (sqrt(2)/2) × (1 + sqrt(3/2)) equals (sqrt(2) + sqrt(3))/2, which is below 2. Thus α = 2 works for the cited example.",
+      "quantifiers": "The existential quantifier binds one complete real coefficient sequence and occurs before the conjunction with universal closure.",
+      "scope_and_credit": "Yoshida gives the example immediately before Open Problem 5. The frozen manuscript explicitly discloses the supplementary existence conjunct used in TrureTuring #23414.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ddb467a52be2096a7dc7963aa6e81c20b25c3fd79eb016a1afba78196b3f2b4",
+  "repository": "lean4human/L4H-20261209-152253-B3F3-YoshidaRapidDecrease",
+  "reviewer_operation": "site-review-xZHFb1LDoX-ySdC8SXmximWEcRxdRW0yZDkUm3h086U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Yoshida’s Definition 29 and Open Problem 5 against the original-statement and assumptions sections of the frozen README and the three definitions in the frozen Target.lean. The clauses cover positivity, one coefficient-dependent real threshold for all positive indices, zero extension, the S_r coefficient rule, and closure for every input and every positive shift. The paper mentions shift zero elsewhere, while the formula in Problem 5 gives the zero sequence at that shift. The README makes the archived positive-shift convention explicit, and the refutation at r = 1 also refutes a universal reading that includes zero. The separately stated existence conjunct follows from the input in Example 30. That example and the independent preservation questions occupy their own source locations. Yoshida receives the credit for posing the question and TrureTuring receives the credit for the fixed refutation.",
+  "source_digest": "91ebdedc4260143634422c1d5878c68eef52e63f7d4351cbf4b0791359bc9d54",
+  "target_id": "proposition"
+}
