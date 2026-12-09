@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "As in Definition 29, the sequence is rapidly decreasing if $c_k>0$ for every $k\\ge 0$",
+      "id": "positive-coefficients",
+      "lean_fragment": "def YoshidaRapidDecrease.RapidlyDecreasing (a : ℕ → ℝ) : Prop :=\n  (∀ k : ℕ, 0 < a k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a single real $\\alpha$ such that\n\n$$\n\\alpha\\ge\\max\\!\\left\\{2,\\frac{\\sqrt{2}}{2}\\left(1+\\sqrt{1+c_1}\\right)\\right\\},\n\\qquad\nc_k^2\\ge\\alpha^2c_{k-1}c_{k+1}\\quad(k\\ge 1).\n$$",
+      "id": "uniform-threshold",
+      "lean_fragment": "∃ α : ℝ,\n      max 2 ((Real.sqrt 2 / 2) * (1 + Real.sqrt (1 + a 1))) ≤ α ∧\n        ∀ k : ℕ, 1 ≤ k →\n          a k ^ 2 ≥ α ^ 2 *\n            (fun j : ℤ => if j < 0 then 0 else a (Int.toNat j)) ((k : ℤ) - 1) *\n            (fun j : ℤ => if j < 0 then 0 else a (Int.toNat j)) ((k : ℤ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extend any coefficient sequence $(c_k)_{k\\ge 0}$ by $c_j=0$ for $j<0$.",
+      "id": "zero-extension",
+      "lean_fragment": "(fun j : ℤ => if j < 0 then 0 else a (Int.toNat j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_r[f(x)]=\\sum_{k=0}^{\\infty} b_k x^k,\n\\qquad b_k=a_k^2-a_{k-r}a_{k+r}.",
+      "id": "coefficient-operator",
+      "lean_fragment": "noncomputable def YoshidaRapidDecrease.sCoeff (a : ℕ → ℝ) (r k : ℕ) : ℝ :=\n  a k ^ 2 - (fun j : ℤ => if j < 0 then 0 else a (Int.toNat j)) ((k : ℤ) - (r : ℤ)) *\n    (fun j : ℤ => if j < 0 then 0 else a (Int.toNat j)) ((k : ℤ) + (r : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $(b_k)_{k\\ge 0}$ rapidly decreasing for every such input and every $r\\ge 1$?",
+      "id": "universal-closure",
+      "lean_fragment": "∀ a : ℕ → ℝ, YoshidaRapidDecrease.RapidlyDecreasing a →\n      ∀ r : ℕ, 1 ≤ r → YoshidaRapidDecrease.RapidlyDecreasing (YoshidaRapidDecrease.sCoeff a r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target also explicitly asserts that the class of rapidly decreasing input sequences is nonempty.",
+      "id": "input-nonemptiness",
+      "lean_fragment": "(∃ a : ℕ → ℝ, YoshidaRapidDecrease.RapidlyDecreasing a) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-25c52d61454ce36e3af9802a0e0591bc08bd4349",
+  "reading": {
+    "en": {
+      "contribution": "Open Problem 5 asks for closure under S_r. The frozen proposition states closure for every positive integer shift and explicitly records that the class has a member. The cited counterexample at r = 1 answers the question in the negative.",
+      "credit": "Rintaro Yoshida poses Open Problem 5 in arXiv:1005.4218v1. The later refutation is credited to TrureTuring and is recorded by YoshidaRapidDecreaseRefutation.result at the pinned revision.",
+      "motivation": "Definition 29 connects a coefficient inequality with the Laguerre–Pólya class. As the threshold depends on the coefficient of x, the nonlinear map S_r can change the bound that the output sequence must satisfy.",
+      "statement": "Let $f(x)=\\sum_{k=0}^{\\infty}a_kx^k$ have a rapidly decreasing sequence of real coefficients. For a positive integer $r$, write\n\n$$\nS_r[f(x)]=\\sum_{k=0}^{\\infty} b_k x^k,\n\\qquad b_k=a_k^2-a_{k-r}a_{k+r}.\n$$\n\nIs $(b_k)_{k\\ge 0}$ rapidly decreasing for every such input and every $r\\ge 1$?",
+      "title": "Yoshida’s Open Problem 5 on closure of rapidly decreasing sequences under the Sᵣ operator"
+    },
+    "zh": {
+      "contribution": "开放问题 5 询问快速下降性质在 S_r 下的封闭性。冻结命题量化所有正整数位移，并显式断言输入类非空。固定上游声明以 r = 1 的反例否证封闭性。",
+      "credit": "Rintaro Yoshida 在 arXiv:1005.4218v1 中提出开放问题 5。后续否证归于 TrureTuring，以固定提交的 YoshidaRapidDecreaseRefutation.result 为证据。",
+      "motivation": "定义 29 将系数不等式与 Laguerre–Pólya 类联系起来。阈值依赖一次项系数，因此非线性变换 S_r 会改变输出序列必须满足的阈值。",
+      "statement": "设 $f(x)=\\sum_{k=0}^{\\infty}a_kx^k$ 的实系数序列是快速下降的。对正整数 $r$，记\n\n$$\nS_r[f(x)]=\\sum_{k=0}^{\\infty} b_k x^k,\n\\qquad b_k=a_k^2-a_{k-r}a_{k+r}.\n$$\n\n对每个这样的输入和每个 $r\\ge 1$，序列 $(b_k)_{k\\ge 0}$ 都是快速下降的吗？",
+      "title": "吉田关于快速下降序列在 Sᵣ 下封闭性的开放问题 5"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152253-B3F3-YoshidaRapidDecrease",
+  "review_scope": {
+    "boundary_cases": "Positivity starts at index zero and the neighbor inequality starts at index one. The signed extension handles k < r and preserves the constant coefficient at k = r. The displayed coefficient formula yields zero at shift zero.",
+    "correspondence": {
+      "conclusion": "Every coefficient sequence obtained by S_r must satisfy the same predicate, using its own first coefficient and threshold parameter. The target also asserts existence of an admissible input.",
+      "correspondence": "The frozen README anchors each clause to the corresponding literal Lean fragment. The coefficient definitions and both target conjuncts agree with the pinned upstream definitions after declaration renaming.",
+      "definitions": "Definition 29 on p. 10 supplies positivity, the real threshold and the neighboring inequality. Definition 8 on p. 3, equation (3) on p. 4 and the infinite-series examples in §3 supply the coefficient convention.",
+      "hypotheses": "The input is a positive real coefficient sequence satisfying the threshold inequalities for one real α at all positive indices. The frozen statement specifies a positive integer shift.",
+      "reviewer": "site-review-xZHFb1LDoX-ySdC8SXmximWEcRxdRW0yZDkUm3h086U",
+      "scope": "This audit covers the positive-shift coefficient closure question. The source also discusses polynomial and Laguerre–Pólya preservation and a separate tilde operator. These questions have separate source coordinates.",
+      "source_statement": "Yoshida’s arXiv:1005.4218v1, §6, Open Problem 5 on p. 11 asks whether the coefficients of S_r[f] form a rapidly decreasing sequence whenever the coefficients of f do."
+    },
+    "dependencies": "The target directly imports Mathlib.Analysis.Real.Sqrt. The solution cites D5.S0.Certificates.YoshidaRapidDecreaseRefutation.result at the recorded full TrureTuring SHA. The theorem’s own statement is the negation of its coefficient claim.",
+    "domains": "Sequences are functions from the natural numbers to the real numbers, α is real and r is a natural number constrained by 1 ≤ r. Coefficient addresses use the integers for signed offsets.",
+    "nonvacuity": "The manuscript discloses the existence conjunct. Example 30 on p. 11 independently exhibits an admissible sequence, with first coefficient 1/2 and α = 2.",
+    "preparer": "site-publication-25c52d61454ce36e3af9802a0e0591bc08bd4349",
+    "reviewer": "site-review-xZHFb1LDoX-ySdC8SXmximWEcRxdRW0yZDkUm3h086U",
+    "source_sha256": "91ebdedc4260143634422c1d5878c68eef52e63f7d4351cbf4b0791359bc9d54",
+    "target_digest": "0541156a871477394131bf7ccfa797eab20ab5490de356be5947bcf81fc20fb2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rintaro Yoshida"
+    ],
+    "locator": "arXiv:1005.4218v1, §6, Open Problem 5, printed and PDF p. 11. Definition 29 is on p. 10. See Definition 8 on p. 3 and equation (3) on p. 4 for the operator convention.",
+    "path": "README.md",
+    "prior_credit": "Rintaro Yoshida posed the question in §6. TrureTuring’s D5.S0.Certificates.YoshidaRapidDecreaseRefutation.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 refutes the full closure assertion with a positive input sequence and shift r = 1.",
+    "revision": "25c52d61454ce36e3af9802a0e0591bc08bd4349",
+    "sha256": "91ebdedc4260143634422c1d5878c68eef52e63f7d4351cbf4b0791359bc9d54"
+  },
+  "source_digest": "91ebdedc4260143634422c1d5878c68eef52e63f7d4351cbf4b0791359bc9d54",
+  "sources": {
+    "README.md": {
+      "sha256": "91ebdedc4260143634422c1d5878c68eef52e63f7d4351cbf4b0791359bc9d54"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Real.Sqrt\n\n/-- Definition 29 of arXiv:1005.4218v1, p. 10. A single parameter works at every positive index. -/\ndef YoshidaRapidDecrease.RapidlyDecreasing (a : ℕ → ℝ) : Prop :=\n  (∀ k : ℕ, 0 < a k) ∧\n    ∃ α : ℝ,\n      max 2 ((Real.sqrt 2 / 2) * (1 + Real.sqrt (1 + a 1))) ≤ α ∧\n        ∀ k : ℕ, 1 ≤ k →\n          a k ^ 2 ≥ α ^ 2 *\n            (fun j : ℤ => if j < 0 then 0 else a (Int.toNat j)) ((k : ℤ) - 1) *\n            (fun j : ℤ => if j < 0 then 0 else a (Int.toNat j)) ((k : ℤ) + 1)\n\n/-- The coefficients of S_r[f] in Open Problem 5, p. 11. -/\nnoncomputable def YoshidaRapidDecrease.sCoeff (a : ℕ → ℝ) (r k : ℕ) : ℝ :=\n  a k ^ 2 - (fun j : ℤ => if j < 0 then 0 else a (Int.toNat j)) ((k : ℤ) - (r : ℤ)) *\n    (fun j : ℤ => if j < 0 then 0 else a (Int.toNat j)) ((k : ℤ) + (r : ℤ))\n\n/-- Open Problem 5, with explicit nonemptiness of the input class as in the upstream claim. -/\ndef wishpool_target_prop : Prop :=\n  (∃ a : ℕ → ℝ, YoshidaRapidDecrease.RapidlyDecreasing a) ∧\n    ∀ a : ℕ → ℝ, YoshidaRapidDecrease.RapidlyDecreasing a →\n      ∀ r : ℕ, 1 ≤ r → YoshidaRapidDecrease.RapidlyDecreasing (YoshidaRapidDecrease.sCoeff a r)\n",
+    "state": "preparing",
+    "target_digest": "0541156a871477394131bf7ccfa797eab20ab5490de356be5947bcf81fc20fb2"
+  },
+  "target_id": "proposition"
+}
